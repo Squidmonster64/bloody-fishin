@@ -41,6 +41,7 @@ export function LocationSheet({ current, spots, onChoose, onSave, onUnsave, onCl
   const [fix, setFix] = useState<GpsFix | null>(null);
   const [fixName, setFixName] = useState("");
   const request = useRef<AbortController | null>(null);
+  const suggestTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const open = useRef(true);
 
   const text = query.trim();
@@ -60,6 +61,8 @@ export function LocationSheet({ current, spots, onChoose, onSave, onUnsave, onCl
   }, []);
 
   async function runSearch(term: string, landmarks: boolean) {
+    // A pending as-you-type lookup must not replace the search just asked for.
+    clearTimeout(suggestTimer.current);
     request.current?.abort();
     const controller = new AbortController();
     request.current = controller;
@@ -91,9 +94,9 @@ export function LocationSheet({ current, spots, onChoose, onSave, onUnsave, onCl
     setError("");
     setSearchState("idle");
     if (text.length < 3 || typedCoordinates) return;
-    const timer = setTimeout(() => runSearch(text, false), 400);
+    suggestTimer.current = setTimeout(() => runSearch(text, false), 400);
     return () => {
-      clearTimeout(timer);
+      clearTimeout(suggestTimer.current);
       request.current?.abort();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
