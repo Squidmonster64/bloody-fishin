@@ -255,7 +255,7 @@ export default {
     out.headers.set("x-request-id", requestId);
     out.headers.set("x-content-type-options", "nosniff");
     out.headers.set("referrer-policy", "strict-origin-when-cross-origin");
-    out.headers.set("permissions-policy", "camera=(), microphone=(), geolocation=(), payment=()");
+    out.headers.set("permissions-policy", "camera=(), microphone=(), geolocation=(self), payment=()");
     out.headers.set("cross-origin-resource-policy", "cross-origin");
     const p = new URL(request.url).pathname;
     if (!p.endsWith("health") && p !== "/livez" && p !== "/readyz") {

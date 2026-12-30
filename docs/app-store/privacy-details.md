@@ -7,7 +7,8 @@ This draft records observed product behaviour. It is not a published privacy pol
 ## Observed client behaviour
 
 - No account, login, advertising SDK, payment SDK or user-generated-content service.
-- No device GPS request in the reviewed source. Users choose a named place or enter coordinates.
+- Device GPS is read once, only when the user taps "Use my current location". The coordinates are then used like any chosen location.
+- Place search sends the typed text to Open-Meteo and, when Search is pressed, to OpenStreetMap Nominatim with an approximate area around the location on screen.
 - Saved spots, vessel profiles, theme and last-successful forecast cache are held in local device/browser storage.
 - Forecast requests send the selected name/coordinates and forecast settings to `weather.bloodydaves.com`, which then calls Open-Meteo. The legacy web client also calls Open-Meteo and TimeAPI.io directly.
 - Native sharing uses the operating-system share sheet and only when the user invokes it.

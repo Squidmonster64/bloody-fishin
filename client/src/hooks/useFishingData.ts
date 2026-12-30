@@ -110,12 +110,6 @@ export function useFishingData() {
     setState(s => ({ ...s, vis: { ...s.vis, [key]: !s.vis[key] } }));
   }, []);
 
-  const setCustomLocation = useCallback((lat: number, lon: number, name?: string) => {
-    const loc: Location = { name: name?.trim() || `Custom (${lat.toFixed(3)}, ${lon.toFixed(3)})`, lat, lon };
-    setState(s => ({ ...s, location: loc, hourlyDay: null }));
-    loadData(loc, state.days);
-  }, [loadData, state.days]);
-
   const refresh = useCallback(() => {
     loadData(state.location, state.days);
   }, [loadData, state.location, state.days]);
@@ -125,5 +119,5 @@ export function useFishingData() {
     setState(s => ({ ...s, data: null, cacheSavedAt: null, error: null, refreshFailed: false, hourlyDay: null }));
   }, [state.location, state.days]);
 
-  return { state, loadData, refresh, clearCache, setLocation, setDays, setView, setHourlyDay, toggleVis, setCustomLocation };
+  return { state, loadData, refresh, clearCache, setLocation, setDays, setView, setHourlyDay, toggleVis };
 }

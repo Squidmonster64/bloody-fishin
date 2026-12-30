@@ -52,7 +52,7 @@ async function startServer() {
     res.setHeader("X-Request-Id", requestId);
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
+    res.setHeader("Permissions-Policy", "camera=(), microphone=(), geolocation=(self), payment=()");
     res.setHeader("Cross-Origin-Resource-Policy", "cross-origin");
     res.on("finish", () => {
       if (!req.path.endsWith("health") && req.path !== "/livez" && req.path !== "/readyz") {

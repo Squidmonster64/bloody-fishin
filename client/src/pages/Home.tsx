@@ -30,7 +30,6 @@ export default function Home() {
     setView,
     setHourlyDay,
     toggleVis,
-    setCustomLocation,
   } = useFishingData();
   const { spots, addSpot, updateSpot, deleteSpot } = useMySpots();
   const [showPrint, setShowPrint] = useState(false);
@@ -50,7 +49,6 @@ export default function Home() {
         spots={spots}
         onLocationChange={setLocation}
         onDaysChange={setDays}
-        onCustomLocation={setCustomLocation}
         onAddSpot={addSpot}
         onUpdateSpot={updateSpot}
         onDeleteSpot={deleteSpot}

@@ -20,8 +20,8 @@ A production-grade fishing and boating conditions planner for serious anglers. C
 | **Tide Extremes** | Detected from hourly sea level data |
 | **International** | Works anywhere in the world — auto-detects timezone from lat/lon |
 | **Saved Spots** | Pre-loaded with Fremantle Offshore, Johnny Big Boy (Shark Bay), and 30+ locations |
-| **Custom Lat/Lon** | Manual coordinate entry for any location worldwide |
-| **Worldwide Place Search** | Search a town, harbour, island, or landmark and save the resolved position under your own name |
+| **Current Location** | One tap reads GPS, suggests a name and saves the spot |
+| **Location Search** | Type a town, harbour, ramp, reef or coordinates (decimal or degrees/minutes); star any result to save it |
 | **iPhone SE Optimised** | Responsive down to 375px — all touch targets ≥ 44px |
 | **Public LLM Briefing URLs** | Plain-English Markdown and JSON forecasts for browsing-enabled LLMs—no app key required |
 
