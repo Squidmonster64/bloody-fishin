@@ -112,3 +112,6 @@ temp/
 
 .wrangler/
 .dev.vars
+
+# Left behind by server tests
+tmp-legacy-shell/
