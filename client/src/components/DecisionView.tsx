@@ -1,6 +1,6 @@
 /**
  * DecisionView — go/don't-go home.
- * Location + GOOD/POOR window + compact GO, then Wind/Swell/Tide/Water and a timeline.
+ * Location + plain verdict (now, then the next good run) + compact GO, then Wind/Swell/Tide/Water and a timeline.
  * Visual recovery only; briefing helpers and the vessel scorer are unchanged.
  */
 import { useMemo, useState } from "react";
@@ -11,6 +11,7 @@ import {
   formatSwellLine,
   formatTideLine,
   formatWindLine,
+  verdictWords,
   type GoNoGo,
 } from "@/lib/decisionBrief";
 import type { ViewType } from "@/hooks/useFishingData";
@@ -36,12 +37,6 @@ const FRESH_STYLES = {
   stale: "text-[var(--warning)]",
   unknown: "text-[var(--text-muted)]",
 } as const;
-
-function windowKind(goNoGo: GoNoGo): "GOOD" | "POOR" | "OUTLOOK" {
-  if (goNoGo === "go") return "GOOD";
-  if (goNoGo === "outlook") return "OUTLOOK";
-  return "POOR";
-}
 
 function formatWaterLine(row: HourRow | null, seaLevel: number | null): string {
   if (!row) return "—";
@@ -98,14 +93,8 @@ export function DecisionView({ data, fetchedAt, cacheSavedAt, onOpenView, onRefr
     [data, fetchedAt, cacheSavedAt],
   );
   const style = GO_STYLES[brief.goNoGo];
-  const kind = windowKind(brief.goNoGo);
+  const verdict = verdictWords(brief.goNoGo, brief.goodRun);
   const c = brief.conditions;
-
-  const windowRange = brief.nextUseful
-    ? `${brief.nextUseful.dateLabel} ${brief.nextUseful.startHour}–${brief.nextUseful.endHour}`
-    : kind === "GOOD"
-      ? brief.nowLabel
-      : "no clear GOOD window in range";
 
   const timeline = useMemo(() => {
     if (!brief.current) return data.merged.slice(0, 16);
@@ -123,11 +112,10 @@ export function DecisionView({ data, fetchedAt, cacheSavedAt, onOpenView, onRefr
               {brief.locationName} · {brief.nowLabel}
             </p>
             <p className="decision-verdict mt-1 text-[15px] sm:text-base font-semibold text-[var(--text)] leading-snug">
-              <span className={kind === "GOOD" ? "text-[var(--success)]" : kind === "POOR" ? "text-[var(--danger)]" : "text-[var(--text-muted)]"}>
-                {kind}
-              </span>
-              <span className="text-[var(--text-muted)] font-medium"> window </span>
-              <span className="tabular-nums">{windowRange}</span>
+              <span className={style.badge}>{verdict.now}</span>
+              {verdict.next && (
+                <span className="block text-[14px] min-[700px]:text-[1.1rem] font-medium tabular-nums">{verdict.next}</span>
+              )}
             </p>
           </div>
           <div className="shrink-0 text-right">

@@ -2,7 +2,7 @@
  * SummaryView — Daily cards each with an hourly fishing % strip.
  */
 import type { AppData, DayData, HourRow } from "@/lib/fishingEngine";
-import { rateSL20, windColor, swellColor, degToCompass, fmt } from "@/lib/fishingEngine";
+import { hasMarineForVessel, rateSL20, windColor, swellColor, degToCompass, fmt } from "@/lib/fishingEngine";
 
 interface Props { data: AppData; }
 
@@ -29,8 +29,8 @@ function HourCell({ row }: { row: HourRow }) {
       <span className="text-[9px] text-[var(--text-muted)] font-mono">{row.hourLabel}</span>
       <span className="text-[12px] font-bold" style={{ color: "#f59e0b" }}>{row.fishScore}/100</span>
       <StarRow stars={row.fishStars} />
-      <span className="text-[9px] font-bold px-1 rounded" style={{ backgroundColor: sl.bg, color: sl.fg }}>
-        {sl.label === "Excellent" ? "EXC" : sl.label === "Marginal" ? "MAR" : sl.label}
+      <span className="text-[9px] font-bold px-1 rounded" style={hasMarineForVessel(row) ? { backgroundColor: sl.bg, color: sl.fg } : { color: "var(--text-muted)" }}>
+        {!hasMarineForVessel(row) ? "n/a" : sl.label === "Excellent" ? "EXC" : sl.label === "Marginal" ? "MAR" : sl.label}
       </span>
       {row.windKt != null && (
         <span className="text-[9px]" style={{ color: windColor(row.windKt) }}>{Math.round(row.windKt)}kt {degToCompass(row.windDir)}</span>
@@ -71,8 +71,9 @@ function DayCard({ day }: { day: DayData }) {
             <span className="text-[var(--action)] font-bold text-sm" title="Heuristic planning index, not an observed bite probability">{day.peakFish}/100</span>
             <StarRow stars={day.bestFishStars} />
           </div>
-          <span className="text-[10px] font-bold px-2 py-0.5 rounded" style={{ backgroundColor: sl9.bg, color: sl9.fg }}>
-            {sl9.label}
+          <span className="text-[10px] font-bold px-2 py-0.5 rounded" title="Boat rating for this hour only. Check the hours below for the rest of the day."
+            style={hasMarineForVessel(day.morning) ? { backgroundColor: sl9.bg, color: sl9.fg } : { color: "var(--text-muted)" }}>
+            {hasMarineForVessel(day.morning) ? `${day.morning.hour === 9 ? "9 am" : day.morning.hourLabel}: ${sl9.label}` : "Boating n/a"}
           </span>
           <span className="text-[var(--text-muted)] text-[10px]">24-hour detail</span>
         </div>

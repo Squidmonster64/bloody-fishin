@@ -14,7 +14,7 @@ import {
 } from "chart.js";
 import zoomPlugin from "chartjs-plugin-zoom";
 import type { AppData } from "@/lib/fishingEngine";
-import { rateSL20, windColor, swellColor, degToCompass, fmt } from "@/lib/fishingEngine";
+import { hasMarineForVessel, rateSL20, windColor, swellColor, degToCompass, fmt } from "@/lib/fishingEngine";
 import type { FishingState } from "@/hooks/useFishingData";
 
 Chart.register(LineController, LineElement, PointElement, LinearScale, CategoryScale, Filler, Tooltip, Legend, zoomPlugin);
@@ -332,8 +332,8 @@ export function GraphView({ data, hourlyDay, onDayChange, vis, onToggleVis }: Pr
                 <span className="text-[9px] text-[var(--text-muted)] font-mono">{row.hourLabel}</span>
                 <span className="text-[11px] font-bold" style={{ color: "#f59e0b" }}>{row.fishScore}/100</span>
                 <span className="text-[9px]">{"★".repeat(row.fishStars)}{"☆".repeat(5 - row.fishStars)}</span>
-                <span className="text-[9px] font-bold px-1 rounded" style={{ backgroundColor: sl.bg, color: sl.fg }}>
-                  {sl.label === "Excellent" ? "EXC" : sl.label === "Marginal" ? "MAR" : sl.label}
+                <span className="text-[9px] font-bold px-1 rounded" style={hasMarineForVessel(row) ? { backgroundColor: sl.bg, color: sl.fg } : { color: "var(--text-muted)" }}>
+                  {!hasMarineForVessel(row) ? "n/a" : sl.label === "Excellent" ? "EXC" : sl.label === "Marginal" ? "MAR" : sl.label}
                 </span>
                 {row.windKt != null && (
                   <span

@@ -61,6 +61,7 @@ export interface DecisionBrief {
   nextTide: TideExtreme | null;
   bestWindows: DecisionWindow[];
   nextUseful: DecisionWindow | null;
+  goodRun: GoodRun | null;
   marineMissing: boolean;
   fetchedAt: string | null;
   freshnessLabel: string;
@@ -211,6 +212,67 @@ export function findNextUsefulWindow(data: AppData, current: HourRow | null): De
   );
 }
 
+export interface GoodRun {
+  startsNow: boolean;
+  /** "Thu, 31 Dec 08:00" */
+  startLabel: string;
+  /** "13:00", with the date added when the run ends on a later day. */
+  endLabel: string;
+  hours: number;
+}
+
+/** An hour counts as good only with marine data and a boat rating of Go or Excellent. */
+export function isGoodBoatHour(row: HourRow): boolean {
+  if (row.thunderstorm || !hasMarineForVessel(row)) return false;
+  return rateSL20(row.windKt, row.swellH, row.swellP, row.waveH, row.windWaveH, row.gustKt, row.thunderstorm).rank >= 2;
+}
+
+/**
+ * The run of good boat hours happening now, else the next one of 2+ hours.
+ * Stricter than "useful" windows, which may include Marginal hours when fishing is strong.
+ */
+export function findGoodRun(rows: HourRow[], current: HourRow | null): GoodRun | null {
+  if (!current) return null;
+  const day = (date: string) =>
+    new Date(`${date}T12:00:00`).toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" });
+  const upcoming = rows.filter(row => row.time >= current.time);
+  let run: HourRow[] = [];
+  const finish = (): GoodRun | null => {
+    const [first] = run;
+    if (!first) return null;
+    const startsNow = first.time === current.time;
+    if (!startsNow && run.length < 2) return null;
+    const end = hourBucketEnd(run[run.length - 1].time);
+    const endDate = end.slice(0, 10);
+    return {
+      startsNow,
+      startLabel: `${day(first.dateStr)} ${first.hourLabel}`,
+      endLabel: endDate === first.dateStr ? end.slice(11, 16) : `${day(endDate)} ${end.slice(11, 16)}`,
+      hours: run.length,
+    };
+  };
+  for (const row of upcoming) {
+    const previous = run[run.length - 1];
+    const joined = !previous || Date.parse(`${row.time}:00Z`) - Date.parse(`${previous.time}:00Z`) === 3600000;
+    if (isGoodBoatHour(row) && joined) {
+      run.push(row);
+      continue;
+    }
+    const found = finish();
+    if (found) return found;
+    run = isGoodBoatHour(row) ? [row] : [];
+  }
+  return finish();
+}
+
+/** Verdict in plain words: the call for now, then a clearly separate time. */
+export function verdictWords(goNoGo: GoNoGo, run: GoodRun | null): { now: string; next: string } {
+  const now = goNoGo === "go" ? "Good now" : goNoGo === "outlook" ? "Outlook only" : "Poor now";
+  if (goNoGo === "go" && run?.startsNow) return { now, next: `Good until ${run.endLabel}` };
+  if (run && !run.startsNow) return { now, next: `Next good run: ${run.startLabel}–${run.endLabel}` };
+  return { now, next: goNoGo === "go" ? "" : "No good run in this forecast" };
+}
+
 function assessGoNoGo(sl: SL20Rating | null, row: HourRow | null, marineMissing: boolean): GoNoGo {
   if (!row) return "outlook";
   if (marineMissing || !sl) return "outlook";
@@ -243,21 +305,15 @@ function buildHeadline(goNoGo: GoNoGo, sl: SL20Rating | null, row: HourRow | nul
     };
   }
   if (goNoGo === "no-go") {
-    const next = nextUseful
-      ? `Next usable window: ${nextUseful.dateLabel} ${nextUseful.startHour}–${nextUseful.endHour}.`
-      : "No clear useful window in this forecast range.";
     return {
       headline: "Stay ashore for now",
-      supporting: `Current rating is Avoid. ${next}`,
+      supporting: "Current rating is Avoid. Stay ashore for now.",
     };
   }
   if (goNoGo === "caution") {
-    const next = nextUseful
-      ? `Next usable window: ${nextUseful.dateLabel} ${nextUseful.startHour}–${nextUseful.endHour}.`
-      : "Watch the hourly trend before committing.";
     return {
       headline: "Marginal — pick your hour",
-      supporting: `Conditions are workable only with care. ${next}`,
+      supporting: "Conditions are workable only with care. Watch the hourly trend before committing.",
     };
   }
   const next = nextUseful
@@ -362,6 +418,7 @@ export function buildDecisionBrief(
     nextTide: nextTideAfter(data, current),
     bestWindows,
     nextUseful,
+    goodRun: findGoodRun(data.merged, current),
     marineMissing,
     fetchedAt,
     ...freshness,

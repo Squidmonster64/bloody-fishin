@@ -19,6 +19,12 @@ export function Header() {
             </h1>
           </div>
         </div>
+        <a
+          href="/guide.html"
+          className="ml-auto flex min-h-[44px] shrink-0 items-center rounded border border-[var(--border)] px-3 text-sm font-semibold text-[var(--text)] no-underline hover:border-[var(--action)] print:hidden"
+        >
+          Help
+        </a>
       </div>
     </header>
   );

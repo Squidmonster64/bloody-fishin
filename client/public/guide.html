@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Bloody Dave's fisho guide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101a13);--ink:light-dark(#16221a,#f2efe7);--soft:light-dark(#4d5a51,#b3b9ae);--line:light-dark(#cfd8d1,#35463a);--panel:light-dark(#eef4f3,#1a271e);--link:light-dark(#a8440a,#f59a5e);--orange:#ef7c35;--good:light-dark(#0b7a4b,#3ecf8e);--go:light-dark(#1f62a8,#7eb8f7);--mar:light-dark(#8f5a00,#f5b13d);--bad:light-dark(#b83232,#f08080)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1160px;margin:auto}
+h1,h2,h3,.word{font-family:"Barlow Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,52px)}h2{font-size:clamp(32px,4vw,42px)}h3{font-size:24px}
+p{margin:.5em 0 0;max-width:66ch}a{color:var(--link)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:8px 14px;font-weight:600}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+button.on,.main{background:var(--orange);border-color:var(--orange);color:#1c1007}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+/* sea */
+.hero{position:relative;background:#0f4c5e;overflow:hidden}
+.hero svg{display:block;width:100%;height:clamp(400px,54vw,560px)}
+.title{position:absolute;inset:0 0 auto;color:#fff;padding-block:clamp(28px,4vw,52px) 0}
+.title p{font-size:18px;color:#eaf6f7;max-width:46ch}.title a{color:#fff;font-weight:600}
+.helm{background:var(--panel)}.helm .band{padding-block:28px 48px}
+.helmgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;margin-top:22px}
+.dial{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-top:12px;font-weight:600}
+.dial input{grid-column:1/-1;width:100%;height:32px;accent-color:var(--orange);margin:0}
+.dial output{font-variant-numeric:tabular-nums}
+.word{font-size:clamp(56px,8vw,84px);line-height:.95}
+.Excellent{color:var(--good)}.Go{color:var(--go)}.Marginal{color:var(--mar)}.Avoid{color:var(--bad)}
+.why{margin:14px 0 0;padding-left:1.1em}.why li{margin-top:4px}
+.fine{font-size:15px;color:var(--soft)}
+/* practice */
+.prac{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:24px 64px;align-items:start;margin-top:24px}
+.say{margin-top:22px;min-height:190px}.say b.big{display:block;font-size:22px;line-height:1.3}
+.nudge{color:var(--bad);font-weight:600;min-height:1.6em}
+.phone{width:100%;max-width:360px;margin:auto;background:#0a0f0b;border-radius:44px;padding:12px;box-shadow:inset 0 0 0 2px #4b564e,0 18px 40px #0004;color:#f2efe7}
+.scr{height:640px;border-radius:34px;overflow:hidden;background:#152018;position:relative;font:14px/1.35 Barlow,sans-serif;display:flex;flex-direction:column}
+.scr button{min-height:44px;background:#152018;border-color:#35463a;color:#f2efe7;padding:6px 10px}
+.scr .o{background:#ef7c35;color:#1c1007;border-color:#ef7c35}
+.top{background:#1d2a20;padding:14px 12px 10px;border-bottom:1px solid #35463a}
+.top strong{display:block;color:#ef7c35;font-size:13px}
+.locrow{display:flex;gap:6px;margin-top:8px}.locrow button:first-child{flex:1;text-align:left;font-size:16px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tools{display:flex;justify-content:space-between;gap:4px;margin-top:6px}.tools button{min-width:44px;flex:1;padding:4px;font-size:13px}
+.main2{flex:1;overflow:auto}
+.tabs{display:flex;background:#1d2a20;border-top:1px solid #35463a}
+.tabs button{flex:1;border:0;border-radius:0;background:none;padding:4px 0 8px;font-size:13px;color:#a7aa9e;border-top:2px solid transparent}.tabs .cur{color:#fff;border-top-color:#ef7c35}
+.x{display:block;width:100%;text-align:left;border:0!important;border-bottom:1px solid #35463a!important;border-radius:0!important;padding:8px 12px!important;font-weight:400!important;background:none!important}
+.x.cur{background:#2b3c30!important;box-shadow:inset 0 0 0 2px #ef7c35}
+.x b{font-weight:700}.scr button.y{color:#f5b13d}.g{color:#3ecf8e}.r{color:#f08080}.b{color:#7eb8f7}.y{color:#f5b13d}.s{color:#d7bd7c}.m{color:#a7aa9e}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px}.tl{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;font-size:13px;margin-top:4px}
+.sheet{position:absolute;inset:54px 0 0;background:#1d2a20;border-radius:18px 18px 0 0;border-top:1px solid #4b5f51;padding:14px;overflow:auto;box-shadow:0 -40px 60px #000a}
+.sheet>*{margin-top:8px}.sheet h4{margin:14px 0 0;font-size:13px;color:#a7aa9e;font-weight:600}
+.sheet .full{width:100%;text-align:left}.fld{background:#101a13;border:1px solid #35463a;border-radius:8px;padding:11px;min-height:44px;width:100%}
+.spot{display:flex;border:1px solid #35463a;border-radius:8px;background:#152018}.spot span{flex:1;padding:8px 12px;font-weight:600;font-size:15px}.spot small{display:block;font-weight:400;color:#a7aa9e;font-size:13px}.spot button{border:0;background:none;font-size:20px;min-width:48px}
+.card{border:1px solid #35463a;border-radius:10px;padding:10px;margin:10px;background:#1d2a20}
+.hit{outline:3px solid #ff9a55!important;outline-offset:1px;animation:p 1.4s infinite}
+@keyframes p{50%{outline-color:#ffd9bd;outline-offset:4px}}
+/* find it */
+.pick{display:grid;gap:0;margin-top:20px;border-top:1px solid var(--line)}
+.pick div{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1.35fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.pick b{font-size:18px}.pick strong{color:var(--link)}
+/* quiz */
+.quiz{background:#0f4c5e;color:#fff}.quiz button{background:#0b3b49;border-color:#4f8797;color:#fff;font-size:18px;padding:12px 22px}.quiz button.main{background:var(--orange);color:#1c1007}
+.q{font-size:clamp(20px,2.4vw,25px);line-height:1.4;max-width:46ch;margin:18px 0 22px}.quiz .fine{color:#cfe6ea}
+.ans{min-height:150px;margin-top:20px}.ans b{font-size:20px}
+details{border-bottom:1px solid var(--line);padding:4px 0}summary{cursor:pointer;font-weight:600;font-size:18px;padding:12px 0}details p{padding-bottom:14px;margin:0}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:36px 64px}
+.ramp{background:var(--panel);border-radius:14px;padding:24px;align-self:start}.ramp label{display:flex;gap:12px;align-items:flex-start;padding:9px 0}.ramp input{width:22px;height:22px;flex:none;accent-color:var(--orange);margin-top:2px}
+@media(max-width:600px){.hero svg{height:620px}}
+@media(max-width:820px){.helmgrid,.prac,.two{grid-template-columns:minmax(0,1fr)}.prac{gap:8px}.say{min-height:150px}.pick div{grid-template-columns:minmax(0,1fr)}.helmgrid>div:first-child{order:2}}
+@media(prefers-reduced-motion:reduce){.hit{animation:none}}
+</style>
+</head>
+<body>
+<header class="hero">
+<svg id="sea" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A small fishing boat riding the sea you set with the sliders below">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop offset="0" stop-color="#0f4c5e"/><stop offset=".5" stop-color="#2a7f92"/><stop offset=".64" stop-color="#f3bf83"/></linearGradient>
+<linearGradient id="w1" x2="0" y2="1"><stop stop-color="#4fa0a8"/><stop offset="1" stop-color="#1d6d7c"/></linearGradient><linearGradient id="w2" x2="0" y2="1"><stop stop-color="#23808d"/><stop offset="1" stop-color="#0d4756"/></linearGradient><linearGradient id="w3" x2="0" y2="1"><stop stop-color="#12586a"/><stop offset="1" stop-color="#08303d"/></linearGradient></defs>
+<rect width="1200" height="560" fill="url(#sky)"/>
+<circle cx="860" cy="335" r="44" fill="#ffe7b8"/>
+<g id="cloud" fill="#fff" opacity=".22"><path d="M640 236q24-34 66-22 30-34 78-8 48-8 54 30z"/><path d="M960 180q20-28 54-16 34-26 66 0 34-2 38 16z"/></g>
+<rect id="gloom" width="1200" height="560" fill="#0b1c26" opacity="0"/>
+<path d="M250 352q60-26 130-20 70-20 150 2 60 0 110 18z" fill="#3c7078"/><path d="M416 330l3-42h10l3 42z" fill="#f4f1e8"/><rect x="417" y="280" width="14" height="9" fill="#b8442c"/>
+<path id="bolt" d="M760 90l-26 66h22l-20 62 56-80h-24l18-48z" fill="#ffe27a" opacity="0"/>
+<path id="a" fill="url(#w1)"/><path id="b" fill="url(#w2)"/>
+<g id="boat"><path d="M-96-8H92q22 0 30-14-8 40-48 46H-78q-16-4-18-32z" fill="#f7f5ee"/><path d="M-94 4H108q-14 16-34 20H-78q-12-4-16-20z" fill="#ef7c35"/><path d="M-20-8v-46h52l26 46z" fill="#dfe8e6"/><path d="M-10-14v-32h20v32zM18-46h11l18 32H18z" fill="#1d5665"/><path d="M-26-60h64l4 8h-68z" fill="#16221a"/><path d="M-106-30h16v34h-16z" fill="#16221a"/><path d="M-62-10q0-34 16-34t16 34z" fill="#e8b13c"/><circle cx="-46" cy="-54" r="10" fill="#c98d64"/><path d="M-60-58h26q-2-12-13-12t-13 12z" fill="#0f4c5e"/><path d="M-52-30q-60-60-108-56" fill="none" stroke="#16221a" stroke-width="3"/><path d="M-160-86q-10 50-8 110" fill="none" stroke="#fff" opacity=".6"/><path d="M8-60v-52" stroke="#16221a" stroke-width="3"/><path id="flag" fill="#ef7c35"/></g>
+<path id="c" fill="url(#w3)"/><g id="caps" fill="#fff"></g>
+</svg>
+<div class="title band"><div class="in"><h1>Bloody Dave's Fishing Planner, explained for fishos</h1><p>Drag the sea around below and watch the app's call change. Then have a go on the practice phone.</p><p><a href="/">Back to the forecast</a></p></div></div>
+</header>
+
+<section class="helm"><div class="band"><div class="in">
+<h2>What makes it a go or a no</h2>
+<div class="row" id="presets" style="margin-top:16px"></div>
+<div class="helmgrid"><div id="dials"></div>
+<div aria-live="polite"><div class="fine">The app would rate this hour</div><div class="word" id="word"></div><p id="mean" style="font-weight:600;font-size:19px"></p><ul class="why" id="why"></ul><p class="fine">Ratings are built around a 20 ft runabout. In a tinnie or a kayak, be pickier than the app.</p></div></div>
+</div></div></section>
+
+<section class="band"><div class="in">
+<h2>Practise on a pretend phone</h2><p>Pick a job, then tap whatever has the orange ring. Nothing here touches your real app. The forecast shown is made up.</p>
+<div class="prac"><div><div class="row" id="jobs"></div><div class="say" aria-live="polite" id="say"></div><div class="row"><button id="back">Back</button><button id="next">Do it for me</button></div></div>
+<div class="phone"><div class="scr" id="scr"></div></div></div>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in"><h2>Which screen answers your question</h2><div class="pick" id="pick"></div></div></section>
+
+<section class="quiz band"><div class="in"><h2>Make the call</h2><p class="fine" id="qn"></p><div class="q" id="q"></div><div class="row" id="opts"></div><div class="ans" id="ans" aria-live="polite"></div></div></section>
+
+<section class="band"><div class="in two"><div><h2>When something looks off</h2><div style="margin-top:12px">
+<details><summary>It says my location is blocked</summary><p>Your phone is stopping the app from seeing where you are. On iPhone, go to Settings, Privacy &amp; Security, Location Services, then your browser, and allow it while using the app. On Android, tap the icon beside the web address and allow Location. Then try again.</p></details>
+<details><summary>My spots are on my phone but not my iPad</summary><p>Spots are kept on the device where you saved them. Save them again on the other one. Clearing your browser's website data wipes them, so keep a copy of the marks you'd hate to lose.</p></details>
+<details><summary>I'm out of range and it shows an old forecast</summary><p>The app keeps the last forecast it loaded for a spot and tells you when it was saved. Load your spot at home, and treat an old copy as a guide only.</p></details>
+<details><summary>Search can't find my reef</summary><p>As you type, it only suggests towns and similar places. Press Search to look for harbours, ramps, reefs and beaches. If it's still missing, type the position straight off your sounder, such as 32°03.6'S 115°39.0'E.</p></details>
+<details><summary>There's no boat rating for next weekend</summary><p>Swell and chop forecasts stop after day 8. Days 9 to 14 show weather and fishing only, so check again closer to the day.</p></details>
+<details><summary>The tide height doesn't match my tide chart</summary><p>The app shows a modelled sea level, not chart depth. Never use it to clear a bar or a reef. Use the official tide tables for that.</p></details>
+<details><summary>Five stars and I caught nothing</summary><p>Stars come from moon, sun and tide movement. They don't know where the fish are, and wind and rain don't change them. They pick a better hour, not a sure thing.</p></details>
+</div></div>
+<div class="ramp"><h3>Before you back down the ramp</h3><div id="chk" style="margin-top:10px"></div><p class="fine">The app helps you plan. The Bureau's warnings, what you can see, and your own judgement come first. If in doubt, don't go out.</p><p><a href="https://www.bom.gov.au/wa/forecasts/perth-waters.shtml">Bureau forecast for Perth waters</a><br><a href="https://www.bom.gov.au/marine/">Bureau marine forecasts elsewhere</a></p></div>
+</div></section>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s);
+/* ---- rating: same limits as the app ---- */
+const S={wind:7,gust:10,chop:.2,swell:.6,per:12,storm:0};
+function rate(s){const f=s.per>=14?.35:s.per>=12?.45:s.per>=10?.6:s.per>=8?.8:1,av=[],ma=[],go=[];
+ if(s.storm)av.push('Thunderstorm risk. That is an automatic no.');
+ if(s.gust>=28)av.push(`Gusts of ${s.gust} knots. 28 or more is a no.`);
+ if(s.wind>20)av.push(`${s.wind} knots of wind. Over 20 is a no.`);
+ if(s.chop>1.5)av.push(`${s.chop} m of wind chop. Over 1.5 m is a no.`);
+ if(s.per<8&&s.swell>2)av.push(`${s.swell} m swell only ${s.per} seconds apart. Steep and nasty.`);
+ if(av.length)return['Avoid',av];
+ if(s.gust>=21)ma.push(`Gusts of ${s.gust} knots. 21 or more needs care.`);
+ if(s.wind>=15)ma.push(`${s.wind} knots of wind. 15 to 20 needs care.`);
+ if(s.chop>1.1)ma.push(`${s.chop} m of wind chop. Over 1.1 m needs care.`);
+ if((s.per<8&&s.swell>1.2)||(s.per<10&&s.swell*f>1.35))ma.push(`${s.swell} m swell only ${s.per} seconds apart. Short and lumpy.`);
+ if(ma.length)return['Marginal',ma];
+ if(s.wind>10)go.push('Wind is over 10 knots.');if(s.gust>14)go.push('Gusts are over 14 knots.');if(s.chop>.35)go.push('Chop is over 0.35 m.');if(s.swell>=1)go.push(`Swell is 1 m or more${s.per>=10?', but it is well spaced, so it rolls under you':''}.`);
+ return go.length?['Go',go]:['Excellent',['Wind 10 knots or less, gusts 14 or less.','Chop 0.35 m or less, swell under 1 m.']]}
+const MEAN={Excellent:'As good as it gets for a small boat.',Go:'Fine for a small boat. Just short of Excellent because:',Marginal:'Workable with care, for experienced skippers in a suitable boat.',Avoid:'Stay ashore.'};
+const D=[['wind','Wind','kn',0,35,1],['gust','Gusts','kn',0,45,1],['chop','Wind chop','m',0,2,.05],['swell','Swell height','m',0,4,.1],['per','Time between swells','sec',4,18,1]];
+$('dials').innerHTML=D.map(d=>`<label class="dial" for="d-${d[0]}"><span>${d[1]}</span><output id="o-${d[0]}"></output><input type="range" id="d-${d[0]}" min="${d[3]}" max="${d[4]}" step="${d[5]}"></label>`).join('')+'<div style="margin-top:14px"><button id="storm" aria-pressed="false">Thunderstorm about: no</button></div>';
+const P=[['Glassy morning',{wind:5,gust:8,chop:.1,swell:.5,per:12,storm:0}],['Sea breeze in',{wind:17,gust:22,chop:.7,swell:.8,per:11,storm:0}],['Big lazy swell',{wind:9,gust:13,chop:.3,swell:2.2,per:15,storm:0}],['Short and steep',{wind:14,gust:18,chop:.8,swell:1.8,per:7,storm:0}],['Blowing its head off',{wind:27,gust:36,chop:1.7,swell:2.6,per:9,storm:0}]];
+$('presets').innerHTML=P.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join('');
+function show(){for(const d of D){$('d-'+d[0]).value=S[d[0]];$('o-'+d[0]).textContent=S[d[0]]+' '+d[2]}
+ const[w,y]=rate(S);$('word').textContent=w;$('word').className='word '+w;$('mean').textContent=MEAN[w];$('why').innerHTML=y.map(t=>`<li>${t}</li>`).join('');
+ $('storm').textContent='Thunderstorm about: '+(S.storm?'yes':'no');$('storm').className=S.storm?'on':'';$('storm').setAttribute('aria-pressed',!!S.storm);
+ document.querySelectorAll('[data-p]').forEach(b=>b.className=Object.entries(P[b.dataset.p][1]).every(([k,v])=>S[k]===v)?'on':'');if(still)draw(2)}
+$('dials').oninput=e=>{const k=e.target.id.slice(2);S[k]=+e.target.value;if(k==='wind'&&S.gust<S.wind)S.gust=S.wind;if(k==='gust'&&S.gust<S.wind)S.wind=S.gust;show()};
+$('storm').onclick=()=>{S.storm=+!S.storm;show()};$('presets').onclick=e=>{const b=e.target.closest('[data-p]');if(b){Object.assign(S,P[b.dataset.p][1]);show()}};
+/* ---- sea ---- */
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches,L={...S};let seen=true,ph=0,cp=0,last=0;
+const h=(x,o,k)=>{const len=L.per*42;return Math.sin((x+o)/len*6.283-ph)*L.swell*17*k+(Math.sin(x/31-cp+o)+.6*Math.sin(x/17-cp*1.7+o))*L.chop*9*k};
+const wave=(y,o,k)=>{let d='M0 560';for(let x=0;x<=1200;x+=12)d+=`L${x} ${(y+h(x,o,k)).toFixed(1)}`;return d+'L1200 560z'};
+function draw(dt){for(const k in S)L[k]+=(S[k]-L[k])*(still?1:Math.min(1,dt*3));ph+=dt*6.283/L.per;cp+=dt*(1+L.wind/9);
+ $('a').setAttribute('d',wave(362,300,.35));$('b').setAttribute('d',wave(412,0,.75));$('c').setAttribute('d',wave(470,140,1));
+ const bx=innerWidth<=600?610:700,y=412+h(bx,0,.75),sl=Math.atan2(h(bx+70,0,.75)-h(bx-70,0,.75),140)*57.3;$('boat').setAttribute('transform',`translate(${bx} ${y-4}) rotate(${sl.toFixed(1)})`);
+ const w=Math.min(1,L.wind/22),fy=44*(1-w),r=Math.sin(cp*3)*4*w;$('flag').setAttribute('d',`M8-112L${8-46*w-6} ${-100+fy+r}L8-88z`);
+ $('gloom').setAttribute('opacity',Math.min(.62,Math.max(0,(L.wind-13)/34)+L.storm*.5).toFixed(2));$('bolt').setAttribute('opacity',L.storm>.5&&(still||cp%5<.5)?1:0);
+ let c='';if(L.wind>10)for(let i=0;i<Math.min(16,L.wind-9);i++){const x=(i*173+cp*14)%1200,yy=470+h(x,140,1);c+=`<path d="M${x-22} ${yy+3}q22-12 44 0-22-3-44 0z"/>`}$('caps').innerHTML=c}
+const eye=new IntersectionObserver(e=>seen=e[0].isIntersecting);eye.observe($('sea'));
+function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(seen)draw(dt);requestAnimationFrame(loop)}
+show();if(still)draw(2);else{draw(.01);requestAnimationFrame(loop)}
+/* ---- practice phone ---- */
+const shell=(loc,star,tab,body)=>`<div class="top"><strong>Bloody Dave's Fishing Planner</strong><div class="locrow"><button data-h="loc">${loc} ⌄</button><button data-h="star" aria-label="Save this location" style="min-width:44px;font-size:20px" class="${star?'y':''}">${star?'★':'☆'}</button></div><div class="tools"><button data-h="r" aria-label="Refresh">↻</button><button data-h="cmp" aria-label="Compare">⇄</button><button data-h="brief" aria-label="Share brief">↗</button><button data-h="print" aria-label="Print">⎙</button><button data-h="my">My Spots</button></div></div><div class="main2">${body}</div><div class="tabs">${['Now','Charts','Daily','Hourly','Sickie'].map(t=>`<button data-h="${t}" class="${t===tab?'cur':''}">${t}</button>`).join('')}</div>`;
+const X={
+ v:['The big call','The top line is about right now. The line under it says how long the good stretch lasts or, if it is poor now, when the next good run starts.'],
+ f:['How fresh it is','Tells you when this forecast was loaded. If it says saved or stale, tap Refresh before you hitch up.'],
+ c:['The numbers','Wind and gusts in knots, and the direction the wind comes from. Swell shows height, then the seconds between swells: bigger seconds means a gentler ride. Sea level shows the next high or low.'],
+ t:['Hour by hour','G is good, P is poor. Underneath is the wind, then the boat rating: EXC, Go, MAR or Avoid. Swipe along to see when it turns.'],
+ n:['Next usable','The next run of two hours or more worth a look, for boating or fishing. The rating is for the first hour, and a run with hot fishing can include Marginal hours. Check hour by hour.'],
+ w:['Best upcoming','The strongest runs in your forecast, best first, not in date order.']};
+let cur='v';
+const now=(loc,star)=>shell(loc,star,'Now',`<button class="x" data-x="v" data-h="v"><span class="m">${loc}, Sat 06:10</span><br><b class="g" style="font-size:17px">Good now</b><br><b>Good until 14:00</b><br><b class="g">GO</b> · Boating Excellent</button><button class="x" data-x="f"><span class="g">Forecast refreshed just now</span> · <b class="s">4★ fishing</b></button><button class="x" data-x="c"><span class="duo"><span><span class="m">Wind</span><br><b class="g">6 kt ESE · gust 9</b></span><span><span class="m">Swell</span><br><b>0.4 m @ 12s SW</b></span><span><span class="m">Sea level</span><br><b>High 0.5 m @ 09:40</b></span><span><span class="m">Water</span><br><b>Chop 0.1 m</b></span></span></button><button class="x" data-x="t"><span class="m">Timeline</span><span class="tl">${[['06','G','6','EXC'],['08','G','8','EXC'],['10','G','11','Go'],['12','G','14','Go'],['14','P','18','MAR'],['16','P','22','Avoid']].map(a=>`<span>${a[0]}:00<br><b class="${a[1]==='G'?'g':'r'}">${a[1]}</b><br>${a[2]}kt<br><span class="${{EXC:'g',Go:'b',MAR:'y',Avoid:'r'}[a[3]]}">${a[3]}</span></span>`).join('')}</span></button><button class="x" data-x="n"><span class="m">Next usable</span><br><b>Sat · 06:00–14:00</b> <span class="g">Excellent</span></button><button class="x" data-x="w"><span class="m">Best upcoming</span><br><b>Sun · 05:00–11:00</b> <span class="s">5★ · 6h</span></button>`);
+const spot=(n,d,h,on)=>`<div class="spot"><span>${n}${d?`<small>${d}</small>`:''}</span><button data-h="${h||''}" aria-label="Save ${n}" class="${on?'y':''}">${on?'★':'☆'}</button></div>`;
+const sheet=(q,mid)=>now('Fremantle Offshore',0)+`<div class="sheet"><div style="display:flex;align-items:center;margin:0"><b style="flex:1;font-size:17px">Location</b><button data-h="close" aria-label="Close">×</button></div><div style="display:flex;gap:6px"><button class="fld" data-h="type" style="flex:1;text-align:left;font-weight:400;font-size:16px">${q||'<span class="m">Place or coordinates</span>'}</button><button class="o" data-h="search">Search</button></div>${mid}</div>`;
+const gps='<button class="full" data-h="gps" style="color:#ef7c35;border-color:#ef7c35">Use my current location</button>';
+const list='<h4>Perth metro</h4>'+spot('Hillarys Boat Harbour')+spot('Cockburn Sound')+spot('Cottesloe Beach');
+const V={half:['SL20 / Half-cabin','Wind up to 10 kn, gusts 14, no rain, 4★ fishing or better','06:00–10:00'],tin:['Tinnie / Dinghy','Wind up to 12 kn, gusts 17, swell 0.5 m, chop 0.3 m, 3★ or better','06:00–12:00']};
+const sick=(v,op)=>shell('Fremantle Offshore',0,'Sickie',`<button class="card" data-h="boat" style="display:block;width:calc(100% - 20px);text-align:left"><b>${V[v][0]}</b> ${op?'▲':'▼'}<br><span class="m" style="font-weight:400">${V[v][1]}</span></button>${op?`<div class="card" style="display:flex;flex-wrap:wrap;gap:8px">${[['tin','Tinnie / Dinghy'],['half','SL20 / Half-cabin'],['off','Offshore Cruiser'],['kay','Kayak / SUP'],['cus','Custom']].map(a=>`<button data-h="${a[0]}" class="${a[0]===v?'o':''}">${a[1]}</button>`).join('')}</div>`:''}<div class="card"><span class="m">Found 1 window, 3 hours or longer</span><br><b style="font-size:17px">Saturday ${V[v][2]}</b><br><span class="s">Peak 5★</span><br><button data-h="cal" style="margin-top:8px">Calendar</button></div>`);
+const brief=ok=>now('Fremantle Offshore',0)+`<div class="sheet"><b style="font-size:17px">Fishing briefing</b><div class="fld">BLOODY DAVE'S FISHING BRIEF<br><br>Spot: Fremantle Offshore<br>Today: max wind 22 kt, max swell 0.6 m, peak fishing 4★<br><br>Planning aid only.</div>${ok?'<p class="g">Briefing shared.</p>':''}<div style="display:flex;gap:8px"><button class="o" data-h="share" style="flex:1">Share</button><button data-h="copy" style="flex:1">Copy</button></div></div>`;
+const J=[
+['Save where you are',[['Tap the location name at the top.','This opens the one screen that handles every spot.','loc',()=>now('Fremantle Offshore',0)],['Tap Use my current location.','Your phone asks permission the first time. Say yes.','gps',()=>sheet('',gps+list)],['Check the name, then tap Save spot.','It suggests a name from the nearest place it knows. Change it to whatever you call the mark.','save',()=>sheet('','<div class="card" style="margin:0;border-color:#ef7c35"><b>You are here</b><br><span class="m">-32.52000, 115.70000 · accurate to about 8 m</span><div class="fld" style="margin:8px 0">Near Mandurah</div><div style="display:flex;gap:6px"><button class="o" data-h="save">Save spot</button><button data-h="just">Just show forecast</button></div></div>'+list)],['Saved. The star is filled in.','Next time, tap the location name and it is at the top under My Spots.','',()=>now('Near Mandurah',1)]]],
+['Find a spot by name',[['Tap the location name.','','loc',()=>now('Fremantle Offshore',0)],['Tap the search box and type.','A town, harbour, ramp, reef or beach. You can also type a position off your sounder.','type',()=>sheet('',gps+list)],['Press Search.','Towns pop up as you type. Harbours, ramps and reefs only show after you press Search.','search',()=>sheet('Hillarys boat harbour',gps+'<p class="m">No match yet. Press Search to look for harbours, ramps, reefs and beaches.</p>')],['Tap the star to keep it.','Tapping the name loads the forecast. Tapping the star saves it to My Spots.','keep',()=>sheet('Hillarys boat harbour',gps+'<h4>Search results</h4>'+spot('Hillarys Boat Harbour','Hillarys, Western Australia','keep')+spot('Sorrento Quay Boardwalk','Hillarys, Western Australia'))],['Kept.','Works the same for a mark three states away.','',()=>sheet('Hillarys boat harbour',gps+'<h4>My Spots</h4>'+spot('Hillarys Boat Harbour','','',1))]]],
+['Read the Now screen','x'],
+['Set it up for your boat',[['Tap Sickie, bottom right.','This screen hunts for days worth chucking one.','Sickie',()=>now('Fremantle Offshore',0)],['Tap the boat at the top.','It starts on a half-cabin and is fussy on purpose, so it only finds the really good days.','boat',()=>sick('half',0)],['Pick your boat. Try Tinnie.','Each boat comes with its own limits.','tin',()=>sick('half',1)],['The window changed.','These are only starting limits, and the tinnie one allows more wind than the half-cabin. Drag the sliders to what you are happy in, then use Save current to keep it under your boat\'s name.','',()=>sick('tin',1)]]],
+['Tell your mates',[['Tap the arrow button.','It is in the row under the location.','brief',()=>now('Fremantle Offshore',0)],['Tap Share.','It writes the summary for you. Send it by text, WhatsApp or whatever you use.','share',()=>brief(0)],['Done.','For a good window on the Sickie screen, tap Calendar to put it in your calendar.','',()=>brief(1)]]]];
+let j=0,k=0;
+function phone(msg){const free=J[j][1]==='x',st=free?null:J[j][1][k],top=$('scr').querySelector('.main2')?.scrollTop||0;
+ $('jobs').innerHTML=J.map((a,i)=>`<button data-j="${i}" class="${i===j?'on':''}">${a[0]}</button>`).join('');
+ if(free){$('scr').innerHTML=now('Fremantle Offshore',0);$('scr').querySelector(`[data-x=${cur}]`).classList.add('cur');$('scr').querySelector('.main2').scrollTop=top;$('say').innerHTML=`<b class="big">${X[cur][0]}</b><p>${X[cur][1]}</p><p class="fine">Tap any part of the phone screen to see what it means.</p>`}
+ else{$('scr').innerHTML=st[3]();const t=st[2]&&$('scr').querySelectorAll(`[data-h="${st[2]}"]`);if(t.length)t[t.length-1].classList.add('hit');$('say').innerHTML=`<span class="fine">Step ${k+1} of ${J[j][1].length}</span><b class="big">${st[0]}</b><p>${st[1]}</p><div class="nudge">${msg||''}</div>`}
+ const end=free||k===J[j][1].length-1;$('back').disabled=!free&&k===0;$('next').textContent=free?'Next part':end?(j<J.length-1?'Next job':'Start again'):'Do it for me'}
+const go=()=>{if(J[j][1]==='x'){const a=Object.keys(X),i=a.indexOf(cur)+1;if(i<a.length)cur=a[i];else{j++;k=0;cur='v'}}else if(k<J[j][1].length-1)k++;else{j=(j+1)%J.length;k=0}phone()};
+$('next').onclick=go;$('back').onclick=()=>{if(J[j][1]==='x'){const a=Object.keys(X),i=a.indexOf(cur);if(i)cur=a[i-1];else{j--;k=0}}else if(k)k--;phone()};
+$('jobs').onclick=e=>{const b=e.target.closest('[data-j]');if(b){j=+b.dataset.j;k=0;cur='v';phone()}};
+$('scr').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(J[j][1]==='x'){if(b.dataset.x){cur=b.dataset.x;phone()}return}const w=J[j][1][k][2];if(!w)return;if(b.classList.contains('hit'))go();else phone('Not that one. Look for the orange ring.')};
+phone();
+/* ---- lookup ---- */
+$('pick').innerHTML=[['Can I go right now?','Now','The call for this hour, plus the next decent run.'],['When does the breeze come in?','Charts','Wind and gusts drawn hour by hour. Arrows point where the wind is blowing to. Use + and − to zoom.'],['Which day this week?','Daily','One card a day with sun, moon, wind range and tides. The coloured rating is for 9 am, not the whole day.'],['Exactly what is 9 o\'clock doing?','Hourly','Every number for every hour. Slide sideways for more.'],['When should I chuck a sickie?','Sickie','Only shows runs that suit your boat and your limits.'],['This reef or that one?','⇄ Compare','Two spots side by side, day by day.'],['What do I send the crew?','↗ Brief','A ready-made summary to text.']].map(a=>`<div><b>${a[0]}</b><strong>${a[1]}</strong><span>${a[2]}</span></div>`).join('');
+/* ---- quiz ---- */
+const Q=[
+['Saturday, 6 am. The app says Poor now, and under that, Next good run: Sat 14:00–17:00. You need two hours to get home from your spot. When should you turn for home?',['By 3 pm','At 5 pm'],0,'The good run ends at 5 pm, so be home by then. Plan around when the weather turns, not when you leave the ramp.'],
+['Two days, both 9 knots and gusts of 13. Day one: 2 m swell, 15 seconds apart. Day two: 1.8 m swell, 7 seconds apart. Which is the better day in a small boat?',['Day one','Day two'],0,'The bigger swell is spread out, so you ride up and over it. The app rates day one Go and day two Marginal. The seconds matter as much as the height.'],
+['Steady 12 knots, but gusts of 29. Low swell. What does the app say?',['Go','Marginal','Avoid'],2,'Gusts of 28 knots or more are an automatic Avoid, however tame the steady wind looks.'],
+['Boating is Excellent and fishing is 2★. What does that tell you?',['Lovely day out, slower fishing likely','Bad day, stay home'],0,'The two scores are separate. The boat rating is about safety and comfort. The stars are about timing the bite.'],
+['Your forecast says it was saved 14 hours ago and it still says GO. You are about to leave home.',['Good enough, go','Refresh it first'],1,'Forecasts move. Refresh while you still have signal, then check the Bureau for warnings.']];
+let n=0,sc=0;
+function quiz(){if(n>=Q.length){$('qn').textContent='Finished';$('q').textContent=`${sc} out of ${Q.length}. ${sc===Q.length?'You could teach the rest of the ramp.':'Have another look at the sliders up top, then try again.'}`;$('opts').innerHTML='<button class="main" id="again">Go again</button>';$('ans').textContent='';$('again').onclick=()=>{n=sc=0;quiz()};return}
+ $('qn').textContent=`Question ${n+1} of ${Q.length}`;$('q').textContent=Q[n][0];$('ans').innerHTML='';$('opts').innerHTML=Q[n][1].map((o,i)=>`<button data-o="${i}">${o}</button>`).join('')}
+$('opts').onclick=e=>{const b=e.target.closest('[data-o]');if(!b||b.disabled)return;const ok=+b.dataset.o===Q[n][2];sc+=ok;$('opts').querySelectorAll('button').forEach((x,i)=>{x.disabled=true;if(i===Q[n][2])x.className='main'});$('ans').innerHTML=`<b>${ok?'Good call.':'Not this time.'}</b><p>${Q[n][3]}</p><p><button id="qx">${n<Q.length-1?'Next question':'See your score'}</button></p>`;$('qx').onclick=()=>{n++;quiz()}};
+quiz();
+$('chk').innerHTML=['Forecast refreshed this morning','Bureau warnings checked','Looked at the hour you come home, not just the hour you leave','Told someone where you are going and when you will be back','Radio, life jackets and safety gear on board'].map((t,i)=>`<label for="k${i}"><input type="checkbox" id="k${i}"><span>${t}</span></label>`).join('');
+}</script>
+</body>
+</html>

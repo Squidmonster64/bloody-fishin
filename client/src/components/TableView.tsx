@@ -4,7 +4,7 @@
  */
 import { precipitationTotal } from "@shared/precipitation";
 import type { AppData, HourRow } from "@/lib/fishingEngine";
-import { rateSL20, windColor, swellColor, degToCompass, fmt } from "@/lib/fishingEngine";
+import { hasMarineForVessel, rateSL20, windColor, swellColor, degToCompass, fmt } from "@/lib/fishingEngine";
 
 interface Props { data: AppData; }
 
@@ -37,8 +37,8 @@ function Row({ row }: { row: HourRow }) {
       </td>
       {/* SL20 */}
       <td className="px-2 py-1.5 text-center whitespace-nowrap">
-        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={{ backgroundColor: sl.bg, color: sl.fg }}>
-          {sl.label}
+        <span className="text-[10px] font-bold px-1.5 py-0.5 rounded" style={hasMarineForVessel(row) ? { backgroundColor: sl.bg, color: sl.fg } : { color: "var(--text-muted)" }}>
+          {hasMarineForVessel(row) ? sl.label : "n/a"}
         </span>
       </td>
       {/* Wind */}
